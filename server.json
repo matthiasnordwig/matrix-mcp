@@ -3,7 +3,7 @@
   "name": "io.github.matthiasnordwig/matrix-mcp",
   "title": "Matrix",
   "description": "Answer questions over large PDF folders up to 3x faster, with file and page citations. Runs locally.",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "websiteUrl": "https://github.com/matthiasnordwig/matrix-mcp",
   "repository": {
     "url": "https://github.com/matthiasnordwig/matrix-mcp",
@@ -13,15 +13,15 @@
     {
       "registryType": "npm",
       "identifier": "@matthiasnordwig/matrix-mcp",
-      "version": "0.2.10",
+      "version": "0.2.11",
       "transport": {
         "type": "stdio"
       }
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/matthiasnordwig/matrix-mcp/releases/download/v0.2.10/matrix-standalone.mcpb",
-      "fileSha256": "e4e749499bd48a47fad63b0c4b75664497bec5e4ac28e07a03ac91bfb5e8787e",
+      "identifier": "https://github.com/matthiasnordwig/matrix-mcp/releases/download/v0.2.11/matrix-standalone.mcpb",
+      "fileSha256": "0bf73f09d95fc4331313074702e4c785097df69d70474993a0e7d98ee96d8bb2",
       "transport": {
         "type": "stdio"
       }
