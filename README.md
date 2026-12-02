@@ -36,11 +36,12 @@ Then start `claude` (best in the folder with your documents) and just ask Claude
 
 - Documents are split along their own structure — PDF layout, headings, articles, tables — not by a language model (the semantic chunker is not the default).
 - Documents are cut by their kind: laws and standards along articles, mails into one passage per message of a thread (passages and attachments repeated in several mails are kept once, attachments become documents of their own), minutes, transcripts, slides, books and source code each by their own markers; a text of no clear kind by paragraphs.
+- Scanned pages and pictures are read by text recognition on your computer (macOS: the system's own, and PaddleOCR for pages it leaves empty, such as vertical Chinese or Japanese; Windows and Linux: PaddleOCR, with its models downloaded on first use, see [PRIVACY.md](PRIVACY.md)). Headers and footers repeated on every scanned page are left out, and a scan is split as one continuous text, so a passage can run over a page break.
 - Search is by meaning plus keywords, and follows cross-references between provisions; scans and charts are found too. It can be narrowed to the mails of one sender, a date range or a folder ("what did X write in autumn 2001").
 - The best passages are put first by a second, small model (**re-ranking**, optional: about 0.6 GB from Hugging Face, license Apache-2.0, downloaded once and only after you agree; without it search works as before).
 - Hits are compact: an excerpt of about 300 characters with file, pages and the **outline path** (document › chapter › article › paragraph), hits of one article merged. Claude reads the full text with `get_chunks`, and a whole article or section with `get_section`, before it cites.
 - Every answer cites file, page and passage, and the citations are checked against the text.
-- Tables over many documents hand small model tasks to Claude through a queue (`llm_tasks` / `llm_answer`); they run in your Claude Code session and use your Claude quota.
+- Tables over many documents hand small model tasks to Claude through a queue (`llm_tasks` / `llm_answer`); they run in your Claude Code session and use your Claude quota. Rows that look up evidence in a collection are searched in blocks of 16 and their tasks follow block by block; a search done before is taken from memory. Every table run is a new run, earlier runs keep their tables, and a collection that is not ready for search is named instead of silently left out.
 - Index, models and the list of allowed folders live in `~/Library/Application Support/Matrix MCP` (macOS), `%APPDATA%\Matrix MCP` (Windows) or `~/.local/share/matrix-mcp` (Linux); nothing leaves your computer except the passages Claude reads.
 - Matrix reads the folder you started Claude Code in; for any other folder it asks you (Accept / Decline) and remembers your answer.
 - An indexed folder stays in sync: new and changed files are read again by themselves (checked at start and before searches, at most once a minute); a deleted file stays in the collection, marked missing and left out of searches — nothing is deleted for you.
@@ -89,11 +90,14 @@ needed Claude tells you the size (about 1.2 GB, from Hugging Face, once) and ask
 Alternatives: `embeddinggemma-2-q4` (0.2 GB, text only), `onnx-folder:/path` (a model you already have),
 `endpoint:https://host/v1#model` (your own embedding service; the API key is stored in the system keychain).
 
-**Re-ranking.** After the search model, Claude offers once to download the re-ranking model (bge-reranker-v2-m3, int8,
+**Re-ranking.** After the search model, Claude offers once to download the re-ranking model (bge-reranker-v2-m3,
 about 0.6 GB from Hugging Face, license Apache-2.0) and does so only after you agree. It re-orders the first 20 candidates
-by relevance, which costs about 4 s per search on an Apple-silicon Mac (not yet measured on Windows and Linux). For a long mail it reads the paragraph closest to the question instead of the header and recipients. Declined or not installed: the search runs as before.
-Claude Code starts the server with `npx -y @matthiasnordwig/matrix-mcp@0.2.9`: npm fetches the program once
-(about 20 to 30 MB, only the package for your system, no install script). For Claude Desktop, each
+by relevance. It runs on the graphics unit where there is one: on a Mac (Metal) and on Windows or Linux with a
+graphics card of its own and a Vulkan driver (GGUF file, about a second or less per search). Otherwise, and with only
+the graphics built into the processor, it runs on the processor (ONNX int8, a few seconds per search). An install
+that has the ONNX files keeps using them until you agree to the faster file. For a long mail it reads the paragraph closest to the question instead of the header and recipients. Declined or not installed: the search runs as before.
+Claude Code starts the server with `npx -y @matthiasnordwig/matrix-mcp@0.2.10`: npm fetches the program once
+(about 20 MB on macOS, about 50 MB on Windows and Linux, which bring llama.cpp for the graphics card; only the package for your system, no install script). For Claude Desktop, each
 [release](https://github.com/matthiasnordwig/matrix-mcp/releases) also carries `matrix-standalone.mcpb`,
 the same program as a desktop extension.
 

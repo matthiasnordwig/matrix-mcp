@@ -11,7 +11,9 @@ Question for every row: $ARGUMENTS
 1. `list_contexts`, `list_documents` for the collection. Rows are passages: `run_grid` with
    `source_context_id` takes every passage (`max_rows` ≤ 200, optionally `document_ids`). For
    one row per document or per hit, find the passages with `search_context` and pass their texts
-   as `row_texts`. Prefer few, relevant rows over all passages.
+   as `row_texts`. Prefer few, relevant rows over all passages. To answer every row with evidence from
+   another collection (for example each article of one act against a second one), add
+   `retrieval_context_ids`: each row then looks up its own passages there.
 2. Columns: `suggest_grid_columns` with `{prompt: <question>}` starts a job whose one model step
    you answer yourself (step 4); `job_status` then returns a `json_schema`. Show the columns in one
    line and store them with `create_profile` (`kind: "grid"`, `data_format: "json"`).
@@ -37,10 +39,17 @@ Question for every row: $ARGUMENTS
      while rows are still queued, wait with that call plus `wait_seconds: 30` instead of starting
      another: tasks a lost worker had fetched come back after 15 minutes. Do not call `llm_tasks`
      yourself while workers run.
+   With `retrieval_context_ids` the rows are searched in blocks of 16 before their tasks appear, so tasks come
+   block by block; `grid_results` → `search` shows how many rows have their passages (`from_earlier_search`:
+   taken from an earlier identical search). A worker that finds no task while rows are still being searched
+   is normal: wait as above.
    A run waits for you at most 10 minutes without any tool call.
 5. `grid_results` with `{run_id, wait_seconds: 30}`. Present the table; keep the `row` chunk id
-   per row so every cell can be checked with `get_chunks`; say how many rows had no answer. Do
-   not add facts the cells do not contain.
+   per row so every cell can be checked with `get_chunks`; say how many rows had no answer. If the
+   result names `sources_not_searched`, tell the user which collection was not searched and why (not
+   indexed, still being indexed, empty): those rows got no passages from it. Do not add facts the cells do
+   not contain. To change the question, columns or rows, start a new `run_grid`: every call is a new run,
+   and the earlier table stays as it was.
 
 Say at the end how many rows were answered and how many tasks that took.
 

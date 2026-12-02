@@ -251,10 +251,4 @@ Honest reading:
 - **Sample size:** one run per cell; run-to-run differences of 10–20 % are normal. Three of the four questions (P4,
   C2, S3) were also used while developing 0.2.3; E1 was added for this test.
 
-Rebuild and rerun (from the Matrix repository; `--baseline` compares with an earlier run question by question):
-
-```
-python3 scripts/bench_search.py fetch   --corpus DIR
-python3 scripts/bench_search.py index   --corpus DIR --bench BENCH --onnx ONNX_DIR --reuse
-python3 scripts/bench_search.py measure --bench BENCH --reranker bge-reranker-v2-m3 --baseline BENCH/search-0.2.2.json
-```
+The scripts for this second measurement (corpus download, indexing, the measuring run) are not part of this plugin; they live in the maintainer's private repository, so the table cannot be rerun from here. Questions and raw data of the first measurement are in `benchmark/`.

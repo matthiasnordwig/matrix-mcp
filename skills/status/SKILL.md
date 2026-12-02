@@ -18,7 +18,7 @@ Use only read-only tools; change nothing.
      `download_gb` GB), the date of its recommendation (`recommended_on`) and whether that is still current
      (`recommendation_current` false = older than six months: offer `/matrix:search-model`).
    - `reranker`: whether the passages are re-ordered by relevance (`state` ready / needs a download of
-     `download_gb` GB / off) and its license.
+     `download_gb` GB / ready_faster_available = works, a faster file for this device can be downloaded / off) and its license.
    - `shared_folders`: the folders Matrix may read and where each comes from (`project` = the folder Claude
      Code was started in, `setting` = plugin setting, `granted` = the user allowed it when asked), and
      `problems` (a folder that does not exist or cannot be read, with the reason).

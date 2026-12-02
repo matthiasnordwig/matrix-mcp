@@ -1,6 +1,6 @@
 # Privacy Policy — Matrix MCP
 
-Last updated: 2026-10-22
+Last updated: 2026-11-21
 
 This policy covers the **Matrix (standalone)** extension and its program `matrix-mcp-stdio`, and the
 **Matrix** extension that connects Claude to the Matrix app on the same computer. Developer: Matthias
@@ -44,18 +44,21 @@ allowed when the program asked. It never deletes or changes your files.
 1. **Search model download (Hugging Face).** The first time search is needed, the program asks for your
    consent and then downloads the search model (EmbeddingGemma 2, about 1.2 GB; a 0.2 GB text-only variant
    exists) from huggingface.co. The same applies to the optional re-ranking model (bge-reranker-v2-m3, about
-   0.6 GB, Apache-2.0), which puts the best passages first and is offered once. The download is a plain file download; no document content, account or token
+   0.6 GB, Apache-2.0; on a Mac or a PC with a graphics card the GGUF file for the graphics unit), which puts the best passages first and is offered once. The download is a plain file download; no document content, account or token
    is sent. Hugging Face sees the request and your IP address and handles it under its own privacy policy.
    The tools that look for other search models (`search_embedding_models` and the model-search tools) also
    contact huggingface.co, with the search words only, and download nothing. A download happens only
    after you agreed.
-2. **Text recognition models on Windows and Linux (Hugging Face).** The first time a scanned page or a
-   picture is read on Windows or Linux, the program downloads three text recognition files (PaddleOCR,
-   about 12.6 MB in total, license Apache-2.0) from huggingface.co into its data folder, once, without a
-   separate question; scans cannot be read without them. As with the search model, this is a plain file
-   download: no document content, account or token is sent, and Hugging Face sees the request and your IP
-   address. On macOS the system's own text recognition is used and nothing is downloaded. In a closed network
-   the files can be copied into the `models/ocr` folder of the data folder instead.
+2. **Text recognition models (Hugging Face).** The first time a scanned page or a picture is read on
+   Windows or Linux, the program downloads three text recognition files (PaddleOCR, about 12.6 MB in total,
+   license Apache-2.0) from huggingface.co into its data folder, once, without a separate question; scans
+   cannot be read without them. A page set in vertical lines (Chinese, Japanese, Korean) also loads the
+   recognition files for those scripts the first time (about 17 MB and 14 MB). On macOS the system's own
+   text recognition reads; only a page it leaves (almost) empty although it holds text, such as vertical
+   Chinese or Japanese, is read by PaddleOCR, with the same downloads. As with the search model, these are
+   plain file downloads: no document content, account or token is sent, and Hugging Face sees the request
+   and your IP address. In a closed network the files can be copied into the `models/ocr` folder of the data
+   folder instead.
 3. **Optional embedding endpoint.** If you set the search model to `endpoint:…`, the text of your documents
    (and of your search queries) is sent to that service to compute vectors, and its provider's privacy policy
    applies. Without that setting nothing is sent to any embedding service.
