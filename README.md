@@ -96,7 +96,7 @@ by relevance. It runs on the graphics unit where there is one: on a Mac (Metal) 
 graphics card of its own and a Vulkan driver (GGUF file, about a second or less per search). Otherwise, and with only
 the graphics built into the processor, it runs on the processor (ONNX int8, a few seconds per search). An install
 that has the ONNX files keeps using them until you agree to the faster file. For a long mail it reads the paragraph closest to the question instead of the header and recipients. Declined or not installed: the search runs as before.
-Claude Code starts the server with `npx -y @matthiasnordwig/matrix-mcp@0.2.11`: npm fetches the program once
+Claude Code starts the server with `npx -y @matthiasnordwig/matrix-mcp@0.2.12`: npm fetches the program once
 (about 20 MB on macOS, about 50 MB on Windows and Linux, which bring llama.cpp for the graphics card; only the package for your system, no install script). For Claude Desktop, each
 [release](https://github.com/matthiasnordwig/matrix-mcp/releases) also carries `matrix-standalone.mcpb`,
 the same program as a desktop extension.
